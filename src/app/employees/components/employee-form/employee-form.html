@@ -1,0 +1,53 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="firstName">First Name: </label>
+    <input type="text" formControlName="firstName">
+  </div>
+
+  <div>
+    <label for="lastName">Last Name: </label>
+    <input type="text" formControlName="lastName">
+  </div>
+
+
+  <div formGroupName="employeeDetails">
+    <div>
+      <label for="department">Department: </label>
+      <select formControlName="department">
+        <option value="" disabled selected>Select a Department</option>
+
+        <option *ngFor="let dept of departments" [value]="dept">
+          {{ dept }}
+        </option>
+      </select>
+
+      <span
+        *ngIf="form.get('employeeDetails.department')?.invalid && (form.get('employeeDetails.department')?.touched || submitted)">
+    Please select a department. 🏢
+  </span>
+    </div>
+
+    <div>
+      <label for="jobTitle">Job Title</label>
+      <select formControlName="jobTitle">Select a Job Title:
+        <option *ngFor="let jobTitle of jobTitles" [value]="jobTitle" disabled>
+          {{ jobTitle }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <div>
+        <label>Join Date:</label>
+        <input type="date" formControlName="joinDate">
+
+        <span *ngIf="form.get('employeeDetails.joinDate')?.errors?.['pastDate']">
+      Date cannot be in the past! ⚠️
+    </span>
+      </div>
+    </div>
+  </div>
+
+
+  <button type="submit" [disabled]="form.invalid">Register</button>
+</form>
